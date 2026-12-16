@@ -17,7 +17,7 @@ nav a:hover{color:var(--acc2)}
 .btn{display:inline-block;background:var(--acc);color:#022A4A;font:600 16px "Manrope",sans-serif;padding:14px 26px;border:0;border-radius:0;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .btn:hover{background:var(--paper);transform:translateY(-2px)}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 0;overflow:hidden;background:#022A4A}
-.photo{position:absolute;inset:0;background:#022A4A;overflow:hidden}
+.photo{position:absolute;inset:-4%;background:#022A4A url(../images/hero-artistic.png) center 38% / cover no-repeat;overflow:hidden;animation:push 24s ease-in-out infinite alternate}
 .photo video{width:100%;height:100%;object-fit:cover}
 .beam{position:absolute;left:50%;top:100%;width:170vmax;height:170vmax;transform:translate(-50%,-50%) rotate(-30deg);background:conic-gradient(from 180deg at 50% 50%,transparent 0 10deg,rgba(255,255,255,.2) 17deg,transparent 26deg 360deg);animation:sweep 12s ease-in-out infinite alternate;pointer-events:none}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.15) 55%,rgba(0,0,0,.5))}
@@ -29,14 +29,10 @@ h1 span:nth-child(2) i{animation-delay:.15s}
 h1 span:nth-child(3) i{animation-delay:.3s}
 .sub{display:flex;gap:32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-top:28px;border-top:3px solid var(--acc);padding-top:22px}
 .sub p{margin:0;max-width:46ch;color:#d4d4d4;font-size:18px}
-.ticker{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);margin:0 -5vw;white-space:nowrap;background:#022A4A}
-.ticker div{display:inline-block;padding:14px 0;animation:tick 28s linear infinite;font:700 22px "Fraunces",Impact,sans-serif;color:var(--grey)}
-.ticker span{margin:0 26px}
-.ticker b{color:var(--acc);font-weight:700}
 @keyframes push{to{transform:scale(1.08)}}
 @keyframes sweep{to{transform:translate(-50%,-50%) rotate(30deg)}}
 @keyframes rise{from{transform:translateY(105%)}}
-@keyframes tick{to{transform:translateX(-50%)}}
+}
 section{padding:110px 5vw}
 .light{background:#F4F5F6;color:var(--ink)}
 .sec-h{font-size:clamp(48px,8vw,120px);font-weight:900}
@@ -84,9 +80,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--rule);color:var(--grey);font-
 .sub{border-top-color:transparent;position:relative;animation:fadeup .9s .7s both}
 .sub::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--acc);transform-origin:left;animation:grow 1.3s .6s cubic-bezier(.2,.8,.2,1) both}
 .sub p{animation:fadeup .9s .9s both}
-.sub1{ position: absolute;left:0;top:-10px;width:100%}
 .sub .btn{animation:fadeup .9s 1.05s both}
-.ticker{animation:fadeup 1s 1.3s both}
 header{transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
 header.hide{transform:translateY(-110%)}
 .btn{transition:transform .25s,background .25s,color .25s,box-shadow .25s}
@@ -134,7 +128,6 @@ dialog .x{position:absolute;right:14px;top:6px;background:none;border:0;font-siz
 @media(max-width:860px){.demo{grid-template-columns:1fr}}
 .hero{color:#fff}
 .hero h1{color:#fff}
-.ticker div{color:#9a9a9a}
 .band{background:#022A4A}
 .stat b{color:#7FB8E6}
 .demo{background:#022A4A}
@@ -155,7 +148,7 @@ nav a{color:#2A3A47}
 .facts h3{color:var(--navy)}
 .tile{border-color:#DDE3E8}
 
-.photo img,.hero-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:1;animation:heroZoom 18s ease-in-out infinite alternate,heroFade 1.2s ease both}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:contrast(1.05) brightness(.72);display:block}
 
 /* --- FINAL: reference-style stats + gallery motion --- */
 .stats--ref{background:#EAF4FB;padding:90px 5vw}
@@ -176,25 +169,40 @@ h2,h3{text-transform:none}
 #quote{background-color:#022A4A}
 footer{border-top-color:#7FB8E6}
 /* Gallery motion: slow zoom on images + lift on hover + staggered fade */
-.shots--anim .shot{animation:shotIn .8s both;overflow:hidden;background-size:110% auto;transition:transform .5s,background-size 1.2s ease,box-shadow .5s}
-.shots--anim .shot:nth-child(2){animation-delay:.1s}.shots--anim .shot:nth-child(3){animation-delay:.2s}.shots--anim .shot:nth-child(4){animation-delay:.3s}.shots--anim .shot:nth-child(5){animation-delay:.4s}.shots--anim .shot:nth-child(6){animation-delay:.5s}
-.shots--anim .shot:hover{transform:translateY(-8px) scale(1.02);background-size:118% auto;box-shadow:0 18px 36px rgba(2,42,74,.28)}
-.shots--anim .shot span{transition:padding .4s}
-.shots--anim .shot:hover span{padding-bottom:26px}
-@keyframes shotIn{from{opacity:0;transform:translateY(24px)}}
+
+
+
+
+
+}
 @media(max-width:900px){.stats-grid-ref{grid-template-columns:1fr 1fr}.stat-ref:nth-child(2){border-right:0}}
 @media(max-width:560px){.stats-grid-ref{grid-template-columns:1fr}.stat-ref{border-right:0;border-bottom:1px solid #E3EDF4;padding:0 0 22px}.stat-ref:last-child{border-bottom:0}}
-@media(prefers-reduced-motion:reduce){.shots--anim .shot{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){}
 
+.hero-statement{margin:18px 0 0;max-width:640px;font-size:19px;line-height:1.6;color:#EAF4FB;font-weight:600}
+
+.photo{position:absolute;inset:0;background:#022A4A;overflow:hidden}
+.hero-img,.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;animation:heroZoom 18s ease-in-out infinite alternate,heroFade 1.2s ease both}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
+.hero-statement{margin:16px 0 0;font:600 19px "Manrope",sans-serif;color:#EAF4FB;max-width:640px;line-height:1.6}
 
-/* --- Gallery: BIG, cursor-driven horizontal, hover expands + clears --- */
-.shots{display:flex;flex-wrap:nowrap;gap:22px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 22px;scroll-snap-type:x mandatory;scrollbar-width:thin;cursor:grab}
 .shots:active{cursor:grabbing}
-.shots .shot{flex:1 1 0;min-width:220px;height:520px;aspect-ratio:auto;scroll-snap-align:start;background-size:cover;background-position:center;border-radius:16px;overflow:hidden;transition:flex .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s;position:relative}
+
 .shots .shot span{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:700;font-size:18px}
-.shots:hover .shot{opacity:.15;filter:none}
-.shots .shot:hover,.shots .shot.is-active{flex:3.4 1 0;opacity:1;filter:none}
+.shots:hover .shot{opacity:.15}
+.shots .shot:hover,.shots .shot.is-active{flex:3.4 1 0;opacity:1}
+@media(max-width:860px){.shots .shot:hover,.shots .shot.is-active{flex:2.8 1 0}}
+
+.photo{position:absolute;inset:0;background:#022A4A;overflow:hidden}
+.hero-img,.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:1;animation:heroZoom 18s ease-in-out infinite alternate,heroFade 1.2s ease both}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+.hero-statement{margin:18px 0 0;max-width:640px;font-size:19px;line-height:1.6;color:#EAF4FB;font-weight:600}
+.shots{display:flex;flex-wrap:nowrap;gap:22px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 22px;scroll-snap-type:x mandatory;cursor:grab}
+.shots:active{cursor:grabbing}
+.shots .shot{flex:1 1 0;min-width:220px;height:520px;scroll-snap-align:start;background-size:cover;background-position:center;border-radius:16px;overflow:hidden;transition:flex .55s cubic-bezier(.2,.8,.2,1),opacity .45s;position:relative}
+.shots .shot span{position:absolute;left:0;right:0;bottom:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-weight:700;font-size:18px}
+.shots:hover .shot{opacity:.15}
+.shots .shot:hover,.shots .shot.is-active{flex:3.4 1 0;opacity:1}
 @media(max-width:860px){.shots .shot{height:420px;min-width:200px}.shots .shot:hover,.shots .shot.is-active{flex:2.8 1 0}}
-@media(prefers-reduced-motion:reduce){.shots .shot{transition:none}}
