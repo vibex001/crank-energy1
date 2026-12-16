@@ -84,6 +84,7 @@ footer{padding:36px 5vw;border-top:1px solid var(--rule);color:var(--grey);font-
 .sub{border-top-color:transparent;position:relative;animation:fadeup .9s .7s both}
 .sub::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--acc);transform-origin:left;animation:grow 1.3s .6s cubic-bezier(.2,.8,.2,1) both}
 .sub p{animation:fadeup .9s .9s both}
+.sub1{ position: absolute;left:0;top:-3px;width:100%}
 .sub .btn{animation:fadeup .9s 1.05s both}
 .ticker{animation:fadeup 1s 1.3s both}
 header{transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
